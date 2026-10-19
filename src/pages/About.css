@@ -1,0 +1,42 @@
+.about-page {
+    min-height: 70vh;
+    background: #0c0a1d;
+    color: white;
+}
+
+.about-hero {
+    padding: 70px 40px;
+    background: #0c0c20;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.about-hero h1 {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.about-hero p {
+    color: #aaa;
+    font-size: 18px;
+}
+
+.about-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 40px;
+}
+
+.about-content h2 {
+    margin-bottom: 15px;
+    margin-top: 35px;
+}
+
+.about-content h2:first-child {
+    margin-top: 0;
+}
+
+.about-content p {
+    color: #b7b7c8;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}

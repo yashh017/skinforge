@@ -1,0 +1,290 @@
+/* PRODUCT PAGE */
+
+.product-page {
+    min-height: 70vh;
+    padding: 60px;
+    background: #080714;
+    color: white;
+}
+
+.item-container {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+
+    align-items: center;
+}
+
+
+/* PRODUCT IMAGE */
+
+.item-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.item-image img {
+    width: 100%;
+    max-width: 550px;
+
+    border-radius: 16px;
+
+    object-fit: cover;
+}
+
+
+/* PRODUCT INFORMATION */
+
+.item-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.brand {
+    margin-bottom: 10px;
+
+    color: #8d8fff;
+
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.item-info h1 {
+    margin: 0 0 15px;
+
+    font-size: 42px;
+    line-height: 1.15;
+}
+
+.price {
+    margin: 0 0 25px;
+
+    color: white;
+
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.description {
+    max-width: 500px;
+
+    margin-bottom: 30px;
+
+    color: #b7b7c8;
+
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+
+/* ADD TO CART */
+
+.add-cart-btn {
+    padding: 14px 30px;
+
+    border: none;
+    border-radius: 25px;
+
+    background: #161895;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.add-cart-btn:hover {
+    background: #7477ff;
+}
+
+
+/* BACK TO SHOP */
+
+.back-shop {
+    margin-top: 20px;
+
+    color: #b7b7c8;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+.back-shop:hover {
+    color: white;
+}
+
+
+/* PRODUCT NOT FOUND */
+
+.product-page > h1 {
+    text-align: center;
+}
+
+.product-page > a {
+    display: block;
+
+    width: fit-content;
+
+    margin: 20px auto;
+
+    color: white;
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .product-page {
+        padding: 40px 30px;
+    }
+
+    .item-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .item-image img {
+        max-width: 500px;
+    }
+
+    .item-info {
+        max-width: 600px;
+        margin: 0 auto;
+
+        width: 100%;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .product-page {
+        padding: 30px 20px;
+    }
+
+    .item-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    /* Product image */
+
+    .item-image {
+        width: 100%;
+    }
+
+    .item-image img {
+        width: 100%;
+        max-width: 450px;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+        border-radius: 12px;
+    }
+
+    /* Product information */
+
+    .item-info {
+        width: 100%;
+    }
+
+    .item-info h1 {
+        font-size: 30px;
+        line-height: 1.2;
+    }
+
+    .price {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .description {
+        max-width: 100%;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    /* Add to cart */
+
+    .add-cart-btn {
+        width: 100%;
+        padding: 15px;
+    }
+
+    /* Back to shop */
+
+    .back-shop {
+        align-self: center;
+        margin-top: 18px;
+    }
+
+}
+
+/* RESPONSIVE PRODUCT PAGE */
+
+@media (max-width: 768px) {
+
+    .product-page {
+        padding: 30px 20px;
+    }
+
+    .item-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .item-image {
+        width: 100%;
+    }
+
+    .item-image img {
+        width: 100%;
+        max-width: 450px;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .item-info {
+        width: 100%;
+    }
+
+    .item-info h1 {
+        font-size: 32px;
+        line-height: 1.2;
+    }
+
+    .item-info .price {
+        font-size: 24px;
+    }
+
+    .description {
+        line-height: 1.6;
+    }
+
+    .add-cart-btn {
+        width: 100%;
+    }
+
+    .back-shop {
+        display: block;
+        text-align: center;
+        margin-top: 18px;
+    }
+
+}

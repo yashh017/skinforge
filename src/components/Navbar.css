@@ -1,0 +1,282 @@
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    width: 100%;
+    padding: 18px 60px;
+    background: #080714;
+    box-sizing: border-box;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.logo-link {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================
+   NAVIGATION LINKS
+========================= */
+
+.nav-links {
+    display: flex;
+    gap: 40px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #b7b7c8;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+
+/* =========================
+   DESKTOP ACTIONS
+========================= */
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+/* =========================
+   CART
+========================= */
+
+.cart-link {
+    position: relative;
+
+    color: white;
+    text-decoration: none;
+
+    white-space: nowrap;
+}
+
+.cart-link:hover {
+    text-decoration: none;
+}
+
+.cart-count {
+    position: absolute;
+
+    top: -10px;
+    right: -18px;
+
+    min-width: 20px;
+    height: 20px;
+
+    padding: 0 5px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #5558d9;
+    color: white;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   SIGN IN
+========================= */
+
+.signin {
+    color: white;
+    text-decoration: none;
+}
+
+
+/* =========================
+   SHOP BUTTON
+========================= */
+
+.shop-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 28px;
+
+    color: white;
+    background: #161895;
+
+    border-radius: 20px;
+    border: none;
+
+    cursor: pointer;
+
+    font-weight: bold;
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+.shop-button:hover {
+    background: #7477ff;
+}
+
+
+/* =========================
+   MOBILE ACTIONS
+========================= */
+
+.mobile-actions {
+    display: none;
+}
+
+
+/* =========================
+   HAMBURGER
+========================= */
+
+.menu-toggle {
+    display: none;
+
+    background: none;
+    border: none;
+
+    color: white;
+
+    font-size: 28px;
+
+    padding: 0;
+    margin: 0;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 18px 20px;
+    }
+
+    .container {
+        width: 100%;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+
+    /* Logo */
+
+    .logo-link {
+        font-size: 28px;
+    }
+
+
+    /* Hide desktop navigation */
+
+    .nav-links {
+        display: none;
+    }
+
+
+    /* Mobile navigation when menu opens */
+
+    .nav-links.menu-open {
+        display: flex;
+
+        position: absolute;
+
+        top: calc(100% + 18px);
+        left: 0;
+        right: 0;
+
+        flex-direction: column;
+
+        gap: 18px;
+
+        padding: 20px;
+
+        background: #151536;
+
+        box-sizing: border-box;
+
+        z-index: 1000;
+    }
+
+    .nav-links a {
+        font-size: 16px;
+    }
+
+
+    /* Hide desktop actions */
+
+    .actions {
+        display: none;
+    }
+
+
+    /* Mobile Cart + Hamburger */
+
+    .mobile-actions {
+        display: flex;
+
+        align-items: center;
+
+        gap: 20px;
+
+        margin-left: auto;
+    }
+
+
+    /* Mobile Cart */
+
+    .mobile-actions .cart-link {
+        display: block;
+
+        color: white;
+        text-decoration: none;
+
+        white-space: nowrap;
+    }
+
+
+    /* Hamburger */
+
+    .menu-toggle {
+        display: block;
+    }
+
+}

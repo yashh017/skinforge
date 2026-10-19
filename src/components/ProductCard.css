@@ -1,0 +1,36 @@
+.product {
+    display: block;
+    width: 100%;
+    background: #151536;
+    border-radius: 20px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: .3s;
+}
+
+.product:hover {
+    background-color: #313183;
+    transform: translateY(-5px);
+}
+
+.product img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 18px;
+    min-height: 130px;
+}
+
+.product-info p {
+    color: white;
+    line-height: 30px;
+}
+
+.product-info h3 {
+    color: white;
+    line-height: 30px;
+}
