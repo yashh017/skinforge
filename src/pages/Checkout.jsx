@@ -1,3 +1,4 @@
+import  API_BASE_URL  from "../config/api";
 import { useState } from "react";
 import { useCart } from "../context/CartContext";
 import "./Checkout.css";
@@ -37,24 +38,24 @@ function Checkout() {
         event.preventDefault();
 
         const orderData = {
-        customer: {
-            name: event.target.name.value,
-            email: event.target.email.value,
-            phone: event.target.phone.value,
-            address: event.target.address.value,
-            city: event.target.city.value,
-            state: event.target.state.value,
-            pincode: event.target.pincode.value
-        },
+            customer: {
+                name: event.target.name.value,
+                email: event.target.email.value,
+                phone: event.target.phone.value,
+                address: event.target.address.value,
+                city: event.target.city.value,
+                state: event.target.state.value,
+                pincode: event.target.pincode.value
+            },
 
-        items: cart.map(item => ({
-            productId: item.id,
-            quantity: item.quantity
-        }))
-    };
+            items: cart.map(item => ({
+                productId: item.id,
+                quantity: item.quantity
+            }))
+        };
 
         try {
-            const response = await fetch("http://localhost:5000/api/orders", {
+            const response = await fetch(`${API_BASE_URL}/api/orders`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -72,7 +73,9 @@ function Checkout() {
 
             setCart([]);
 
-            navigate(`/order-confirmation/${data.order._id}`);
+            navigate(
+                `/order-confirmation/${data.order._id}?token=${data.confirmationToken}`
+            );
 
         } catch (error) {
             console.error("Order failed:", error);

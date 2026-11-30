@@ -1,3 +1,4 @@
+import  API_BASE_URL  from "../config/api";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import "./OrderConfirmation.css";
@@ -12,8 +13,16 @@ function OrderConfirmation() {
     useEffect(() => {
         async function fetchOrder() {
             try {
+                const token = new URLSearchParams(
+                    window.location.search
+                ).get("token");
+
+                if (!token) {
+                    throw new Error("Invalid order confirmation link");
+                }
+
                 const response = await fetch(
-                    `http://localhost:5000/api/orders/${orderId}`
+                    `${API_BASE_URL}/api/orders/${orderId}/confirmation?token=${encodeURIComponent(token)}`
                 );
 
                 const data = await response.json();

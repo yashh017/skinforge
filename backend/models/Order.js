@@ -71,6 +71,10 @@ const orderSchema = new mongoose.Schema(
             type: Number,
             required: true
         },
+        confirmationTokenHash: {
+            type: String,
+            select: false
+        },
 
         status: {
             type: String,

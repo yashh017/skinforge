@@ -1,3 +1,4 @@
+import  API_BASE_URL  from "../config/api";
 import { useEffect, useState } from "react";
 import "./Admin.css";
 
@@ -80,7 +81,7 @@ function Admin() {
             const token = localStorage.getItem("adminToken");
 
             const response = await fetch(
-                "http://localhost:5000/api/orders",
+                `${API_BASE_URL}/api/orders`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -114,7 +115,7 @@ function Admin() {
     async function fetchProducts() {
         try {
             const response = await fetch(
-                "http://localhost:5000/api/products"
+                `${API_BASE_URL}/api/products`,
             );
 
             const data = await response.json();
@@ -152,7 +153,7 @@ function Admin() {
             const token = localStorage.getItem("adminToken");
 
             const response = await fetch(
-                `http://localhost:5000/api/products/${productId}`,
+                `${API_BASE_URL}/api/products/${productId}`,
                 {
                     method: "DELETE",
                     headers: {
@@ -266,8 +267,8 @@ function Admin() {
             const token = localStorage.getItem("adminToken");
 
             const url = editingProduct
-                ? `http://localhost:5000/api/products/${editingProduct.productId}`
-                : "http://localhost:5000/api/products";
+                ? `${API_BASE_URL}/api/products/${editingProduct.productId}`
+                : `${API_BASE_URL}/api/products`;
 
             const method = editingProduct
                 ? "PATCH"
@@ -375,7 +376,7 @@ function Admin() {
             const token = localStorage.getItem("adminToken");
 
             const response = await fetch(
-                `http://localhost:5000/api/orders/${orderId}/status`,
+                `${API_BASE_URL}/api/orders/${orderId}/status`,
                 {
                     method: "PATCH",
                     headers: {
@@ -447,7 +448,7 @@ function Admin() {
             formData.append("image", file);
 
             const response = await fetch(
-                "http://localhost:5000/api/products/upload-image",
+                `${API_BASE_URL}/api/products/upload-image`,
                 {
                     method: "POST",
                     headers: {

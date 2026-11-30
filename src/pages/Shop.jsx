@@ -1,3 +1,4 @@
+import API_BASE_URL from "../config/api";
 import { useState, useEffect } from "react";
 import ProductCard from "../components/ProductCard";
 import "./Shop.css";
@@ -19,7 +20,7 @@ function Shop() {
         async function fetchProducts() {
             try {
                 const response = await fetch(
-                    "http://localhost:5000/api/products"
+                    `${API_BASE_URL}/api/products`
                 );
 
                 const data = await response.json();
