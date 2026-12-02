@@ -14,43 +14,45 @@ import FAQ from "./pages/FAQ";
 import Contact from "./Contact";
 import Admin from "./pages/Admin";
 import AdminLogin from "./pages/AdminLogin";
+import SignIn from "./pages/SignIn";
+import SignUp from "./pages/SignUp";
+import MyOrders from "./pages/MyOrders";
 
 function App() {
-    return (
-        <>
-            <Navbar />
+  return (
+    <>
+      <Navbar />
 
-            <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/shop" element={<Shop />} />
-                <Route path="/cart" element={<Cart />} />
-                <Route path="/product/:id" element={<Product />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/FAQ" element={<FAQ />} />   
-                <Route path="/Contact" element={<Contact />} />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/product/:id" element={<Product />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/FAQ" element={<FAQ />} />
+        <Route path="/Contact" element={<Contact />} />
+        <Route path="/sign-in" element={<SignIn />} />
+        <Route path="/sign-up" element={<SignUp />} />
+        <Route path="/my-orders" element={<MyOrders />} />
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedAdminRoute>
+              <Admin />
+            </ProtectedAdminRoute>
+          }
+        />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route
+          path="/order-confirmation/:orderId"
+          element={<OrderConfirmation />}
+        />
+      </Routes>
 
-                <Route
-                    path="/admin/login"
-                    element={<AdminLogin />}
-                />
-                <Route path="/admin"
-                    element={
-                        <ProtectedAdminRoute>
-                            <Admin />
-                        </ProtectedAdminRoute>
-                    }
-                />             
-                <Route
-                    path="/checkout"
-                    element={<Checkout />}
-                />
-                <Route path="/order-confirmation/:orderId"
-                    element={<OrderConfirmation />}/>
-            </Routes>
-
-            <Footer />
-        </>
-    );
+      <Footer />
+    </>
+  );
 }
 
 export default App;
